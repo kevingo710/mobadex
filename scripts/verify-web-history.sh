@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Prove in a real browser that the web build keeps the browser's Back and
-# Forward working (scenarios A to F in scripts/verify-web-history.cjs).
+# Prove in a real browser that the production web build renders every screen and
+# keeps the browser's Back and Forward working (scenarios A to G in
+# scripts/verify-web-history.cjs).
 #
 # Why a script: Jest cannot exercise session history or iframes, and the design
 # relies on useLinking internals, so a React Navigation bump can break it
-# silently. The harness gate does not run this; run it by hand after changing
-# linking.web.ts, the navigators or @react-navigation/*.
+# silently. A webpack bump (5.114.3) also shipped a blank demo with a green gate.
+# The "web" job in ci.yml runs this on every PR; harness/gate.sh does not. Run it
+# by hand after changing linking.web.ts, the navigators or @react-navigation/*.
 #
 # Builds the app for both bases the code must support (/mobadex/app/ as on
 # GitHub Pages, next to the landing page, and /). It skips the networked Valve

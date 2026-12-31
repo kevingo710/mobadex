@@ -1,17 +1,26 @@
 # Dependabot: security fixes and grouped weekly updates.
 # Why: alerts were fixed by hand (PR #17); these PRs go through the same CI
-# gate and patch/minor/security ones auto-merge (dependabot-automerge.yml).
+# checks and patch/minor/security ones auto-merge (dependabot-automerge.yml).
+# cooldown: a release waits a week, so a broken one can be fixed or pulled before
+# it reaches us. Security updates ignore it.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     groups:
       security:
         applies-to: security-updates
         patterns: ["*"]
+      # Released together: separate PRs left iOS on 21 and Android on 20. First,
+      # because a dependency joins the first group that matches. Majors included.
+      rn-community-cli:
+        applies-to: version-updates
+        patterns: ["@react-native-community/cli*"]
       dev-minor-patch:
         dependency-type: development
         update-types: [minor, patch]
@@ -27,9 +36,13 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
 
   # Gemfile (CocoaPods for the iOS build).
   - package-ecosystem: bundler
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7

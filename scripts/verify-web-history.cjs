@@ -88,6 +88,7 @@ const SCREEN_MARKERS = {
   Home: 'Dota 2 Heroes',
   Explore: 'Filter the roster by attribute and role.',
   Superstar: 'HERO OF THE DAY',
+  Settings: 'App information and cached data.',
 };
 
 const poll = async (describeState, isDone, what) => {
@@ -318,6 +319,14 @@ const scenarioF = async ({page, open}) => {
   await expectIframe(explore);
 };
 
+const scenarioG = async ({page, open, base}) => {
+  await open(base);
+  await clickTab(page, 'Settings');
+  await expectAt(page, `${base}?/settings`, 'Settings');
+  await back(page);
+  await expectAt(page, base, 'Home');
+};
+
 const runScenario = async (browser, {origin, base, viewport, run, landing}) => {
   const context = await browser.newContext({viewport});
   const dataRequests = [];
@@ -398,6 +407,7 @@ const main = async () => {
     ['C', 'detail from Explore, chevron, Forward reopens it', scenarioC],
     ['D', 'deep link and reload, data under the base, chevron to Home', scenarioD],
     ['E', 'Home, Explore, detail, reload, Back to Explore', scenarioE],
+    ['G', 'Settings opens, Back to Home', scenarioG],
   ];
   const cases = [];
   for (const [origin, base] of [
