@@ -29,6 +29,9 @@ OUT="$(cd "$OUT" && pwd)"
 
 echo "==> app: webpack, public path ${BASE}app/"
 PUBLIC_PATH="${BASE}app/" npx webpack --mode production --output-path "$OUT/app"
+# webpack exits 0 even when its minifier prints invalid JavaScript (5.114.3 did,
+# and Pages served a blank app). Fail here instead of deploying it.
+for js in "$OUT"/app/*.js; do node --check "$js"; done
 
 echo "==> app: Valve hero snapshot"
 node scripts/snapshot-herodata.mjs "$OUT/app"
