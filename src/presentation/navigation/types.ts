@@ -1,5 +1,7 @@
+import type {NavigatorScreenParams} from '@react-navigation/native';
+
 export type RootStackParamList = {
-  Tabs: undefined;
+  Tabs: NavigatorScreenParams<TabParamList> | undefined;
   HeroDetail: {heroId: number};
 };
 
