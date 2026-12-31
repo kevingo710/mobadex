@@ -1,8 +1,9 @@
 name: Dependabot auto-merge
 
 # Turns on auto-merge for Dependabot PRs that are not semver-major. GitHub
-# merges them only once the required "gate" check (ci.yml) is green, so this
-# needs "Allow auto-merge" and branch protection on master requiring "gate".
+# merges them only once the required checks (ci.yml) are green, so this needs
+# "Allow auto-merge" and branch protection on master requiring "gate" and "web".
+# Without that protection GitHub merges at once, red or not (#69 and #70 did).
 # Majors are left for a human review.
 on: pull_request
 
